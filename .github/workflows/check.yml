@@ -1,0 +1,21 @@
+name: Check plugin
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  no-lifecycle-hooks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: The Codex package carries no lifecycle hooks
+        run: node scripts/check-no-lifecycle-hooks.mjs
